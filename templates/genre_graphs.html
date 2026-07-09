@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Genre Analysis{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Genre Analysis</h1>
+
+<div class="card">
+    <p class="text-center">Explore how different genres perform in terms of ratings and popularity</p>
+</div>
+
+{% for genre, image in genre_images.items() %}
+<div class="card" style="margin-top: 30px;">
+    <h2>{{ genre }} Movies</h2>
+    <img src="{{ image }}" alt="{{ genre }} Analysis" style="max-width: 100%; height: auto;">
+    <div style="text-align: right; margin-top: 10px;">
+        <a href="/genre?genre={{ genre }}" class="btn">See All {{ genre }} Movies</a>
+    </div>
+</div>
+{% endfor %}
+
+<div style="margin-top: 30px; text-align: center;">
+    <a href="/" class="btn btn-outline">Back to Home</a>
+    <a href="/top_movies" class="btn">View Overall Stats</a>
+</div>
+{% endblock %}

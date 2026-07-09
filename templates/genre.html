@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}{{ genre }} Movies{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Top {{ genre }} Movies</h1>
+
+{% if genre_image %}
+<div class="card">
+    <img src="{{ genre_image }}" alt="{{ genre }} Top Movies" style="max-width: 100%; height: auto;">
+</div>
+{% endif %}
+
+<h2 class="section-title">{{ genre }} Movies by Rating</h2>
+
+{% if movies|length > 0 %}
+<div class="movie-list">
+    {% for movie in movies %}
+    <div class="card movie-card">
+        <div class="title">{{ movie.Title }}</div>
+        <div class="rating">
+            <i class="fas fa-star" style="color: gold;"></i> {{ movie.Rating }}/10
+        </div>
+        <div class="info">
+            <i class="fas fa-calendar-alt"></i> {{ movie.Year }}
+            <br>
+            <i class="fas fa-video"></i> {{ movie.Director }}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-center">No movies found in the {{ genre }} genre.</p>
+{% endif %}
+
+<div style="margin-top: 30px; text-align: center;">
+    <a href="/" class="btn btn-outline">Back to Home</a>
+    <a href="/genre_graphs" class="btn">Genre Analysis</a>
+    
+    <form action="/recommend" method="get" style="display: inline-block; margin-left: 10px;">
+        <input type="hidden" name="movie" value="{{ movies[0].Title if movies|length > 0 else '' }}">
+        {% if movies|length > 0 %}
+        <button type="submit" class="btn btn-secondary">Find Similar to "{{ movies[0].Title }}"</button>
+        {% endif %}
+    </form>
+</div>
+{% endblock %}

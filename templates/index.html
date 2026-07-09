@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Movie Recommender - Find Your Next Film{% endblock %}
+
+{% block content %}
+<div class="card" style="margin-top: 30px;">
+    <h1 class="text-center">Find Your Perfect Movie</h1>
+    <p class="text-center">Discover personalized movie recommendations based on your preferences</p>
+    
+    <div class="search-container">
+        <form action="/recommend" method="get">
+            <div class="form-group">
+                <label for="movie-search">Search for a movie you like:</label>
+                <input type="text" id="movie-search" name="movie" placeholder="Enter a movie title..." required>
+                <div class="search-results"></div>
+            </div>
+            <button type="submit">Get Recommendations</button>
+        </form>
+    </div>
+</div>
+
+<div style="margin-top: 40px;">
+    <h2 class="section-title">Browse by Genre</h2>
+    <div class="genres-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px;">
+        {% for genre in genres %}
+        <a href="/genre?genre={{ genre }}" class="card" style="text-align: center; text-decoration: none; color: var(--text-color);">
+            <i class="fas fa-film" style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;"></i>
+            <h3>{{ genre }}</h3>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="stats-grid" style="margin-top: 40px;">
+    <div class="card stats-card">
+        <h2>Top Rated Movies</h2>
+        <p>Discover the highest-rated films in our database</p>
+        <a href="/top_movies" class="btn">View Top Movies</a>
+    </div>
+    
+    <div class="card stats-card">
+        <h2>Genre Analysis</h2>
+        <p>Explore movie ratings and trends by genre</p>
+        <a href="/genre_graphs" class="btn">View Genre Graphs</a>
+    </div>
+</div>
+{% endblock %}

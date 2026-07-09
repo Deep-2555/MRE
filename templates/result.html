@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Movie Stats and Analytics{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Movie Statistics & Analysis</h1>
+
+<div class="stats-grid">
+    <div class="card stats-card">
+        <h2>Top Rated Movies</h2>
+        <img src="{{ image }}" alt="Top Rated Movies Chart">
+    </div>
+    
+    <div class="card stats-card">
+        <h2>Rating Distribution</h2>
+        <img src="{{ ratings_dist }}" alt="Rating Distribution Chart">
+    </div>
+    
+    <div class="card stats-card">
+        <h2>Popular Genres</h2>
+        <img src="{{ genres_dist }}" alt="Genre Distribution Chart">
+    </div>
+</div>
+
+<h2 class="section-title">Want to explore further?</h2>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+    <div class="card text-center">
+        <h3>Find Similar Movies</h3>
+        <p>Discover movies based on titles you already enjoy</p>
+        <a href="/" class="btn">Movie Search</a>
+    </div>
+    
+    <div class="card text-center">
+        <h3>Browse by Genre</h3>
+        <p>Explore movies in your favorite categories</p>
+        <a href="/" class="btn">Genre Browsing</a>
+    </div>
+    
+    <div class="card text-center">
+        <h3>Export Data</h3>
+        <p>Download movie recommendations</p>
+        <a href="/download" class="btn">Export CSV</a>
+    </div>
+</div>
+{% endblock %}

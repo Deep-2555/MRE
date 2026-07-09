@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Movie Recommendations{% endblock %}
+
+{% block content %}
+<div class="card" style="margin-top: 30px;">
+    <h1 class="page-title">Recommendations Based on "{{ movie }}"</h1>
+    
+    {% if original_query != movie %}
+    <p class="text-center">Showing results for <span class="highlight">{{ movie }}</span> instead of "{{ original_query }}"</p>
+    {% endif %}
+    
+    <div class="search-container" style="max-width: 600px; margin: 20px auto;">
+        <form action="/recommend" method="get">
+            <div class="form-group">
+                <label for="movie-search">Search for another movie:</label>
+                <input type="text" id="movie-search" name="movie" placeholder="Enter a movie title..." required>
+                <div class="search-results"></div>
+            </div>
+            <button type="submit">Get Recommendations</button>
+        </form>
+    </div>
+</div>
+
+<h2 class="section-title">Similar Movies You Might Enjoy</h2>
+
+{% if recommendations|length > 0 %}
+<div class="movie-list">
+    {% for movie in recommendations %}
+    <div class="card movie-card">
+        <div class="title">{{ movie.Title }}</div>
+        <div class="rating">
+            <i class="fas fa-star" style="color: gold;"></i> {{ movie.Rating }}/10
+        </div>
+        <div class="info">
+            <i class="fas fa-calendar-alt"></i> {{ movie.Year }}
+            <br>
+            <i class="fas fa-video"></i> {{ movie.Director }}
+        </div>
+        <div class="genres">{{ movie.Genres }}</div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-center">No recommendations found. Please try another movie.</p>
+{% endif %}
+
+<div style="margin-top: 30px; text-align: center;">
+    <a href="/" class="btn btn-outline">Back to Home</a>
+    <a href="/top_movies" class="btn">View Top Movies</a>
+</div>
+{% endblock %}
